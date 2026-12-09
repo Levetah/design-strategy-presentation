@@ -129,6 +129,16 @@ td.was{color:var(--ink2);width:42%}
 code{font-family:Consolas,monospace;font-size:.88em;background:var(--wash);padding:0 .25em}
 table.tight{font-size:17.5px}
 table.tight td,table.tight th{padding:6px 12px 6px 0}
+.big{font-size:27px;line-height:1.55}
+.big h2{font-size:28px}
+.big .small,.steps.big .small{font-size:21px}
+.steps.big{font-size:29px}
+.steps.big li{margin-bottom:26px}
+table.mid{font-size:23px}
+table.mid td,table.mid th{padding:12px 16px 12px 0}
+table.mid th{font-size:20px}
+.slide .small{font-size:19px}
+table.tight3 td,table.tight3 th{padding:7px 16px 7px 0}
 </style>
 <body>
 <div class="deck" id="deck">
@@ -146,417 +156,178 @@ table.tight td,table.tight th{padding:6px 12px 6px 0}
   </div>
 </section>
 
-<!-- 2 과제 -->
-<section class="slide" data-at="">
-  <h1>재료는 많은데 조리 도구가 한두 개뿐이었습니다</h1>
-  <div class="cols">
+<!-- 2 문제 -->
+<section class="slide" data-at="1">
+  <h1>문제: 조리 도구가 하나뿐이었다</h1>
+  <div class="cols big">
     <div>
-      <h2>12월 2일 수업에서 받은 지적</h2>
-      <p>시장·사용자·트렌드·기술 조사는 많다.<br>그런데 그것을 요리하는 전략은 <b>"빈 시장 찾기"</b> 하나뿐이다.</p>
-      <p>그래서 뒤에 나오는 아이디어가 재미없어진다.</p>
-      <pre>"어떤 전략을 쓸 수 있는지 쭉 나열해 봐.
- 탑 3 기회 이렇게 주는 것보다"</pre>
-      <p class="small" style="margin-top:12px">결과물이 아니라 결과를 만드는 <b>방법</b>을 고친다.</p>
-    </div>
-    <ol class="steps" style="font-size:23px">
-      <li><div><b>분석</b> — 지금 3단계는 어떤 전략을 쓰나</div></li>
-      <li><div><b>조사</b> — 성공한 제품 사례를 많이 찾는다</div></li>
-      <li><div><b>체계화</b> — 사례를 거꾸로 전략으로 정리</div></li>
-      <li><div><b>적용</b> — 하네스 3단계에 넣는다</div></li>
-      <li><div><b>재실행</b> — 같은 1·2단계 자료로 다시 돌린다</div></li>
-      <li><div><b>비교·보강</b> — 전과 후를 견주고 고친다</div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 3 ① 기존 흐름 -->
-<section class="slide" data-at="1">
-  <h1>① 기존 3단계에는 전략을 고르는 과정이 없었습니다</h1>
-  <table>
-    <tr><th style="width:120px">단계</th><th>AI에게 시킨 것</th><th style="width:34%">검사한 것</th></tr>
-    <tr><td class="st">1단계</td><td>트렌드 분석 · <b>시장 기회 Top 3</b> · 경쟁사 비교표 · <b>감각 화이트스페이스</b>(감각의 빈자리)</td><td>"기회 1·2·3"이 있는지 — 셋만 세고 넷째부터는 보지 않음</td></tr>
-    <tr><td class="st">3단계</td><td>POV 문장 · 가치 제안 · 감각 차별화 · 성공 기준 5개<br><span class="small">전략을 펼쳐 놓는 칸도, 참고할 전략 목록도 없음</span></td><td>감각 차별화 낱말 · POV 문장의 꼴 · 번호 줄 5개 이상<br><span class="small">전략의 수·근거·차이는 보지 않음</span></td></tr>
-  </table>
-  <div class="proof">
-    <b class="k">그래서</b>
-    <div><p>1단계가 빈자리 중심으로 기회 셋을 뽑으면, 3단계는 그것을 <b>한 방향으로 다듬어 문장으로</b> 만들었다.</p>
-    <p class="small">확인: <code>harness/agents/loader.py</code> · <code>harness/validator.py</code> — 원본(저장점 0번)과 고치기 직전(43번)</p></div>
-  </div>
-</section>
-
-<!-- 4 ① 한계 -->
-<section class="slide" data-at="1">
-  <h1>① 한계 다섯 가지</h1>
-  <ul class="left">
-    <li><div><b>전략이 한 종류</b> <span>— 경쟁 제품이 이미 있는 자리를 기준으로만 생각한다</span></div><em>방법</em></li>
-    <li><div><b>셋으로 먼저 좁힌다</b> <span>— 넷째 기회가 더 좋아도 나올 자리가 없다. 셋이 서로 다른지도 안 본다</span></div><em>1단계</em></li>
-    <li><div><b>비교하고 고르는 과정이 없다</b> <span>— 왜 이 방향인지, 다른 길은 무엇이었는지 사람이 알 수 없다</span></div><em>3단계</em></li>
-    <li><div><b>형태가 너무 일찍 나온다</b> <span>— 1단계의 "기회" 안에 이미 해법이 들어 있다</span></div><em>1단계</em></li>
-    <li><div><b>조사 자료가 조금만 넘어온다</b> <span>— 원본은 1·2단계 결과의 맨 앞 800자만 저장했고, 지시문에는 그중 300자만 들어갔다</span></div><em>넘기기</em></li>
-  </ul>
-  <p class="small" style="margin-top:14px">잘하고 있던 것은 그대로 뒀다: 3단계에서 형태를 정하지 않기 · 수치에 출처 붙이기 · 성공 기준 5개</p>
-</section>
-
-<!-- 5 ① 토스터 실제 -->
-<section class="slide" data-at="1">
-  <h1>① 실제 토스터 결과에서도 그대로 보였습니다</h1>
-  <div class="cols">
-    <div>
-      <h2>1단계가 뽑은 기회 셋</h2>
-      <div class="chips">
-        <span class="chip">몇 번을 구워도 같은 색</span>
-        <span class="chip">주방에 놓인 따뜻한 물건</span>
-        <span class="chip">2분의 아침 의식</span>
-      </div>
-      <h2 style="margin-top:22px">"기회" 안에 이미 든 형태</h2>
-      <p>앞에서 빼는 빵가루 받침 · 높이 올려 꺼내는 레버 · 세라믹·나무결 겉면</p>
+      <h2>조사 재료는 많다</h2>
+      <p>시장 · 사용자 · 트렌드 · 기술</p>
+      <h2 style="margin-top:34px">전략은 하나뿐</h2>
+      <p><b>"빈 시장 찾기"</b></p>
+      <p class="small">1단계는 기회 3개만 뽑고,<br>3단계는 고르는 과정 없이 바로 한 방향으로 썼다</p>
     </div>
     <div>
-      <h2>3단계가 간 길</h2>
+      <h2>토스터에서 실제로</h2>
       <ul class="chain">
-        <li>후보 비교 없이 바로 한 방향</li>
-        <li>"결과가 일정하다 + 꺼내 둘 만하다"</li>
-        <li>근거: "80000~120000원 구간에서 이 둘을 함께 내건 제품을 찾지 못했다"</li>
-        <li><mark>= 빈자리 논리</mark></li>
+        <li>후보 비교 없음</li>
+        <li>바로 "결과가 일정 + 꺼내 둘 만함"</li>
+        <li>근거: "이 가격대에 이런 제품이 없다"</li>
+        <li><mark>= 빈자리 논리 하나</mark></li>
       </ul>
-    </div>
-  </div>
-  <p class="small" style="margin-top:auto">출처: <code>outputs/토스터_1/phase1_latest.md</code> · <code>phase3_latest.md</code></p>
-</section>
-
-<!-- 6 ② 조사 방법 -->
-<section class="slide" data-at="2">
-  <h1>② 성공한 제품을 찾아 "당시 상황"부터 거꾸로 봤습니다</h1>
-  <div class="cols">
-    <div>
-      <h2>사례마다 본 것</h2>
-      <ol class="steps" style="font-size:22px">
-        <li><div>당시 상황 — 시장 · 사용자 · 기술 · 트렌드 · 경쟁 제품</div></li>
-        <li><div>한 일 — 디자인에서 무엇을 정했나</div></li>
-        <li><div>쓴 전략 — 거꾸로 이름 붙이기</div></li>
-        <li><div>성공 근거 — 날짜가 붙은 숫자</div></li>
-        <li><div>옮길 원리 · 주의할 점</div></li>
-      </ol>
-    </div>
-    <div>
-      <h2>지킨 규칙</h2>
-      <ul>
-        <li>페이지를 <b>직접 열어</b> 확인한 것만 사실로 썼다</li>
-        <li>출처마다 다른 숫자는 둘 다 적었다</li>
-        <li>못 찾은 것은 "확인 못 함"이라고 적었다</li>
-        <li>전략 이름은 <b>내 해석</b>이다 — 회사가 그렇게 말한 것이 아니다</li>
-      </ul>
-      <div class="proof" style="margin-top:24px">
-        <b class="k">규모</b>
-        <div><p>전체 조사: 전략 62가지 · 출처 링크 145개</p><p>깊게 본 대표 사례: <span class="num">10</span>개</p></div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 7 ② 10개 한눈에 -->
+<!-- 3 사례 10개 -->
 <section class="slide" data-at="2">
-  <h1>② 대표 사례 10개 — 그때의 상식을 뒤집었습니다</h1>
-  <table class="tight">
-    <tr><th style="width:210px">제품</th><th>그때 시장의 상식</th><th>뒤집은 것</th><th style="width:250px">주된 전략</th></tr>
-    <tr><td><b>OXO 굿그립</b> 1990</td><td>주방 도구는 얇은 금속 손잡이</td><td>손이 아픈 사람도 쥘 수 있게</td><td>가장 불편한 사람 기준</td></tr>
-    <tr><td><b>워크맨</b> 1979</td><td>휴대 카세트는 녹음용</td><td>녹음을 빼고 걸으며 혼자 듣게</td><td>한 기능만 · 장소 옮기기</td></tr>
-    <tr><td><b>딤채</b> 1995</td><td>김치도 일반 냉장고에</td><td>김장독의 온도를 집 안으로</td><td>지역 생활문화 · 체험단</td></tr>
-    <tr><td><b>스와치</b> 1983</td><td>스위스 시계는 비싸고 하나만</td><td>싸게, 여러 개 갖는 패션으로</td><td>만드는 법 바꾸기 · 의미 바꾸기</td></tr>
-    <tr><td><b>지샥</b> 1983</td><td>시계는 얇을수록 좋다</td><td>두껍지만 떨어뜨려도 멀쩡</td><td>한 가지를 극단으로 · 반대로 가기</td></tr>
-    <tr><td><b>다이슨 DC01</b> 1993</td><td>먼지봉투는 당연하다</td><td>봉투를 없애고 먼지를 보여 줌</td><td>다른 분야 기술 · 작동 드러내기</td></tr>
-    <tr><td><b>발뮤다 토스터</b> 2015</td><td>토스터는 싸고 기능이 많게</td><td>빵 맛 하나에 집중, 비싸게</td><td>고급 틈새 · 의식 만들기</td></tr>
-    <tr><td><b>인스탁스</b> 1998</td><td>사진은 디지털로</td><td>바로 나오는 종이 사진</td><td>손맛 남기기 · 새 사용자층</td></tr>
-    <tr><td><b>에어론</b> 1994</td><td>좋은 의자는 폭신한 쿠션</td><td>쿠션을 없애고 그물로</td><td>새 재료 · 몸에 맞추기</td></tr>
-    <tr><td><b>더 프레임</b> 2017</td><td>TV 는 화면만 좋으면 된다</td><td>꺼져 있을 때의 모습까지</td><td>기술 숨기기 · 가전을 가구처럼</td></tr>
+  <h1>성공한 제품 10개를 거꾸로 봤다</h1>
+  <table class="mid tight3">
+    <tr><th style="width:250px">제품</th><th>뒤집은 상식</th><th style="width:330px">쓴 전략</th></tr>
+    <tr><td><b>OXO 굿그립</b></td><td>손이 아픈 사람도 쥘 수 있게</td><td>가장 불편한 사람 기준</td></tr>
+    <tr><td><b>워크맨</b></td><td>녹음을 빼고 걸으며 혼자 듣게</td><td>한 기능만 남기기</td></tr>
+    <tr><td><b>딤채</b></td><td>김장독의 온도를 집 안으로</td><td>지역 생활문화에서 출발</td></tr>
+    <tr><td><b>스와치</b></td><td>시계를 싸게, 여러 개 갖는 패션으로</td><td>만드는 법 바꾸기</td></tr>
+    <tr><td><b>지샥</b></td><td>두껍지만 떨어뜨려도 멀쩡</td><td>한 가지를 극단으로</td></tr>
+    <tr><td><b>다이슨</b></td><td>봉투를 없애고 먼지를 보여 줌</td><td>작동을 드러내기</td></tr>
+    <tr><td><b>발뮤다 토스터</b></td><td>기능 대신 빵 맛 하나</td><td>고급 틈새</td></tr>
+    <tr><td><b>에어론 의자</b></td><td>쿠션을 없애고 그물로</td><td>새 재료로 새 형태</td></tr>
   </table>
+  <p class="small" style="margin-top:auto">+ 인스탁스 · 더 프레임. 출처 페이지를 직접 열어 확인한 것만 썼다. 전략 이름은 내 해석이다</p>
 </section>
 
-<!-- 8 ② 딤채 -->
+<!-- 4 배운 것 -->
 <section class="slide" data-at="2">
-  <h1>② 딤채 — 같은 물건이 1984년엔 실패, 1995년엔 성공</h1>
-  <div class="ba">
-    <div class="before">
-      <h2>1984~1985 · 금성사, 대우전자</h2>
-      <p>먼저 김치냉장고를 냈지만 금방 사라졌다.</p>
-      <p>마당에 김장독을 묻던 주부들에게 매력이 없었다.</p>
-      <p class="small">아주경제</p>
-    </div>
-    <div class="after">
-      <h2>1995 · 만도기계 딤채</h2>
-      <ul>
-        <li><b>상황</b> 아파트로 옮겨 김장독 묻을 땅이 사라짐</li>
-        <li><b>기술</b> 에어컨 회사의 냉각 기술로 땅속 온도(0~-1℃)를 흉내</li>
-        <li><b>값</b> 50만 원대 — 당시 공무원 한 달 월급쯤</li>
-        <li><b>퍼뜨리기</b> 약 3,000명이 6개월 써 보게 하고 반값에 판매 → 97% 구매</li>
-        <li><b>결과</b> 딤채 첫해 약 4,000대 → 둘째 해 약 2만 대. 시장 전체는 2001년 약 120만 대</li>
-      </ul>
-    </div>
-  </div>
-  <div class="proof">
-    <b class="k">옮길 원리</b>
-    <div><p>전략에는 <mark>맞는 때</mark>가 있다. 사라진 생활 방식이 하던 일을 찾아 제품이 대신하게 한다.</p>
-    <p class="small">출처: 아주경제 · 더팩트 · 주간경향 — 체험단 규모는 출처마다 다름</p></div>
-  </div>
-</section>
-
-<!-- 9 ② 지샥·다이슨 -->
-<section class="slide" data-at="2">
-  <h1>② 처음에는 의심받은 제품이 많았습니다</h1>
-  <div class="cols">
-    <div class="card">
-      <h2>지샥 1983 — 한 가지를 극단으로</h2>
-      <ul>
-        <li>얇은 시계가 유행이던 때</li>
-        <li>목표: <b>10m 낙하 · 10기압 방수 · 배터리 10년</b></li>
-        <li>시제품 200개 넘게. 고무공에서 떠올린 "띄운 구조"</li>
-        <li>거래처: "4,000엔 넘으면 안 팔린다" → 1만 엔 넘게 냄</li>
-        <li>2021년까지 1억 3천만 개 넘게</li>
-      </ul>
-      <p class="small">nippon.com · Dezeen</p>
-    </div>
-    <div class="card">
-      <h2>다이슨 DC01 1993 — 작동을 드러내기</h2>
-      <ul>
-        <li>먼지봉투가 막혀 빨아들이는 힘이 약해지는 문제</li>
-        <li>공장의 집진 사이클론을 집 크기로 — 시제품 5,127개</li>
-        <li>"사람들은 먼지 보기를 싫어한다"는 소매점 조사에도 <b>투명 먼지통</b></li>
-        <li>약 18개월 만에 영국 판매 1위</li>
-      </ul>
-      <p class="small">Machine Design · Metropolis · 위키백과(판매 1위는 여기서만 확인)</p>
-    </div>
-  </div>
-  <div class="proof">
-    <b class="k">옮길 원리</b>
-    <div><p>"튼튼하게"가 아니라 <mark>잴 수 있는 목표</mark>를 세운다. 형태는 그 목표를 푸는 동안 나온다.</p></div>
-  </div>
-</section>
-
-<!-- 10 ② 발뮤다·에어론 -->
-<section class="slide" data-at="2">
-  <h1>② 토스터와 가장 가까운 사례 — 발뮤다</h1>
-  <div class="cols">
-    <div class="card">
-      <h2>발뮤다 더 토스터 2015</h2>
-      <ul>
-        <li>오븐형 토스터는 고급형도 약 60달러 → 이 제품은 230달러</li>
-        <li>비 오는 날 야유회에서 구운 빵이 맛있었던 까닭 = <b>물기</b></li>
-        <li>물 5ml → 낮은 온도로 데우고 → 끝에 겉을 굽는다</li>
-        <li>월 1만 대 목표로도 주문을 못 따라감. 광고 없이 석 달 대기</li>
-      </ul>
-      <p class="small">기능이 아니라 <b>결과물(빵 맛)</b>을 기준으로 삼으면, 값을 비교하는 대상이 달라진다.</p>
-    </div>
-    <div class="card">
-      <h2>에어론 의자 1994</h2>
-      <ul>
-        <li>출발은 <b>노인</b> — 안락의자에서 일어나기 어렵고 열이 참</li>
-        <li>그 의자는 취소됐지만 배운 것이 사무용으로 이어짐</li>
-        <li>쿠션 대신 늘어나는 그물, 크기 세 가지</li>
-        <li>2012년까지 거의 700만 개</li>
-      </ul>
-      <p class="small">낯선 형태라도 구조의 까닭이 몸으로 느껴지면 받아들여진다.</p>
-    </div>
-  </div>
-  <p class="small" style="margin-top:auto">출처: Digital Trends · designboom · Core77 · Slate · 허먼 밀러 — 나머지 사례는 <code>사례분석_대표10.md</code></p>
-</section>
-
-<!-- 11 ② 공통점 -->
-<section class="slide" data-at="2">
-  <h1>② 열 개를 나란히 놓고 본 것</h1>
-  <ol class="steps" style="font-size:24px">
-    <li><div><b>"빈 시장"만 찾아 성공했다고 볼 사례는 없었다.</b> 빈자리는 결과로 생겼다</div></li>
-    <li><div><b>대부분 전략을 둘 이상 겹쳤다</b> → 전략을 여러 개 고를 수 있어야 한다</div></li>
-    <li><div><b>전략에는 맞는 때가 있다</b> → 목록에 "맞는 때"를 적었다</div></li>
-    <li><div><b>처음엔 의심받았다</b> — 지샥 · 다이슨 · 에어론 · 딤채 → 지금의 호응만으로 거르지 않는다</div></li>
-    <li><div><b>형태는 나중에 나왔다</b> → 3단계에서 형태를 정하지 않는 것과 맞는다</div></li>
+  <h1>사례에서 배운 것</h1>
+  <ol class="steps big">
+    <li><div><b>빈 시장만으로 성공한 사례는 없었다</b><br><span class="small">빈자리는 결과로 생겼다</span></div></li>
+    <li><div><b>대부분 전략을 둘 이상 겹쳤다</b><br><span class="small">→ 여러 개를 고를 수 있어야 한다</span></div></li>
+    <li><div><b>전략에는 맞는 때가 있다</b><br><span class="small">김치냉장고: 1984년 실패 → 아파트가 늘어난 1995년 딤채 성공</span></div></li>
+    <li><div><b>형태는 나중에 나왔다</b><br><span class="small">지샥의 두께는 "10m 낙하"라는 목표를 풀다가 나왔다</span></div></li>
   </ol>
-  <p class="small" style="margin-top:auto">해석은 내 것이다. 한계: 성공한 제품만 골랐다. 같은 전략으로 실패한 사례는 딤채 이전 김치냉장고밖에 보지 않았다.</p>
 </section>
 
-<!-- 12 ③ 체계화 -->
+<!-- 5 전략 62 -->
 <section class="slide" data-at="3">
-  <h1>③ 사례를 거꾸로 정리해 전략 62가지로 만들었습니다</h1>
-  <div class="cols">
+  <h1>전략 62가지로 정리했다</h1>
+  <div class="cols big">
     <div>
-      <h2>어디에서 출발하나 — 네 갈래</h2>
-      <div class="bars">
-        <span>의미·감성·문화</span><div class="bar"><i class="o" style="width:95%">19</i></div>
-        <span>사용자·쓰임·상황</span><div class="bar"><i class="o" style="width:75%">15</i></div>
+      <h2>어디에서 출발하나</h2>
+      <div class="bars" style="font-size:22px;row-gap:16px">
+        <span>의미·감성</span><div class="bar"><i class="o" style="width:95%">19</i></div>
+        <span>사용자·쓰임</span><div class="bar"><i class="o" style="width:75%">15</i></div>
         <span>기술·만드는 법</span><div class="bar"><i class="o" style="width:70%">14</i></div>
-        <span>시장·경쟁·사업</span><div class="bar"><i class="o" style="width:70%">14</i></div>
+        <span>시장·사업</span><div class="bar"><i class="o" style="width:70%">14</i></div>
       </div>
-      <p class="small" style="margin-top:16px">"빈 시장 찾기"는 이제 62가지 중 <b>하나</b>(49번)다.</p>
+      <p class="small" style="margin-top:20px">"빈 시장 찾기"는 이제 62개 중 하나</p>
     </div>
     <div>
-      <h2>한 전략에 적은 것 — 예: 43번</h2>
-      <pre><b>한 가지를 극단으로 밀기</b>
-뜻     여러 성능을 고루 올리는 대신
-       하나를 끝까지 민다
-맞는 때 한 가지 불만이 유독 크고,
-       크게 끌어올릴 방법이 보일 때
-장점   한 문장으로 말할 수 있다
-위험   다른 성능을 희생한다
-사례   지샥 10m 낙하 · 맥북 에어 · 미니
-출처   nippon.com · 애플 · Science Museum</pre>
+      <h2>전략마다 적은 것</h2>
+      <ul>
+        <li>뜻</li>
+        <li><mark>맞는 때</mark></li>
+        <li>장점 · 위험</li>
+        <li>사례 · 출처</li>
+      </ul>
+      <p class="small" style="margin-top:20px">예) 한 가지를 극단으로 밀기<br>맞는 때: 한 가지 불만이 유독 클 때</p>
     </div>
   </div>
-  <p class="small" style="margin-top:auto">파일: <code>harness/knowledge/design_strategies.md</code> (= <code>조사_전략사례.md</code>)</p>
 </section>
 
-<!-- 13 ④ 적용 -->
+<!-- 6 고친 것 -->
 <section class="slide" data-at="4">
-  <h1>④ 하네스에 넣은 것 — 고르는 것은 사람이</h1>
-  <table>
-    <tr><th style="width:140px">곳</th><th>전</th><th>후</th></tr>
-    <tr><td class="st">참고 자료</td><td class="was">전략 목록 없음</td><td><mark>전략 62가지</mark> 파일을 1·3단계가 읽는다</td></tr>
-    <tr><td class="st">1단계</td><td class="was"><s>시장 기회 Top 3</s> · 검사는 셋만 셈</td><td>보이는 기회를 <mark>전부</mark> · 기회마다 "출발 재료"와 "이어지는 전략" · 형태는 적지 않음</td></tr>
-    <tr><td class="st">3단계</td><td class="was">바로 한 방향</td><td>"전략 방향" 칸: 맞는 전략을 전부 + 근거 · 장점 · 단점</td></tr>
-    <tr><td class="st">대화 규칙</td><td class="was">—</td><td>쓰기 전에 후보를 보여 주고 <mark>"어느 전략으로 갈까요?"</mark> — 여러 개 고를 수 있음</td></tr>
-    <tr><td class="st">다음 단계로</td><td class="was">—</td><td>전략 방향을 4·5단계 요약에 넘긴다</td></tr>
+  <h1>하네스에서 고친 것</h1>
+  <table class="mid">
+    <tr><th style="width:200px">곳</th><th>전</th><th>후</th></tr>
+    <tr><td class="st">참고 자료</td><td class="was">없음</td><td><mark>전략 62가지</mark>를 읽는다</td></tr>
+    <tr><td class="st">1단계</td><td class="was"><s>기회 Top 3</s></td><td>보이는 기회를 <mark>전부</mark></td></tr>
+    <tr><td class="st">3단계</td><td class="was">바로 한 방향</td><td>전략 후보 + 근거 · 장점 · 단점</td></tr>
+    <tr><td class="st">고르기</td><td class="was">AI가 정함</td><td><mark>사람이 고른다</mark> — 여러 개 가능</td></tr>
+    <tr><td class="st">다음 단계</td><td class="was">전략이 안 넘어감</td><td>고른 전략을 맨 앞에 넘긴다</td></tr>
   </table>
-  <p class="small" style="margin-top:auto">고친 파일: <code>loader.py</code> · <code>validator.py</code> · <code>project.py</code> · 규칙서 — 저장점 43번 뒤</p>
 </section>
 
-<!-- 14 ⑤ 재실행 조건 -->
+<!-- 7 비교 -->
 <section class="slide" data-at="5">
-  <h1>⑤ 같은 재료로 3단계만 다시 돌렸습니다</h1>
-  <table>
-    <tr><th style="width:230px">조건</th><th>전 <span class="small">토스터_1</span></th><th>후 <span class="small">토스터_1_전략</span></th></tr>
-    <tr><td class="st">헌장 · 1단계 · 2단계</td><td>같은 파일</td><td>같은 파일 (내용 일치 확인)</td></tr>
-    <tr><td class="st">모델 · 노력 수준</td><td>Opus 5.5 · medium</td><td>Opus 5.5 · medium</td></tr>
-    <tr><td class="st">새 웹 조사</td><td>없음</td><td>없음</td></tr>
-    <tr><td class="st">지시문</td><td>전략 칸 없음</td><td>전략 목록 읽기 · 전략 방향 칸</td></tr>
-    <tr><td class="st">고른 주체</td><td>고르는 과정 없음</td><td>사람이 15개 중 3개</td></tr>
-  </table>
-  <div class="proof">
-    <b class="k">한계</b>
-    <div><p>한 번씩만 돌렸다 · 제품은 토스터 하나 · 1단계는 옛 Top 3 자료 그대로 (1단계를 바꾼 효과는 아직 모름)</p></div>
-  </div>
-</section>
-
-<!-- 15 ⑥ 비교 -->
-<section class="slide" data-at="6">
-  <h1>⑥ 전략 후보가 0개에서 15개로 늘었습니다</h1>
-  <div class="cols">
+  <h1>같은 자료로 다시 돌린 결과</h1>
+  <div class="cols big">
     <div>
-      <div class="stepbars" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stepbars" style="grid-template-columns:repeat(3,1fr);height:230px">
         <div><b>0</b><i style="height:2px"></i></div>
         <div><b>15</b><i style="height:100%"></i></div>
         <div><b>12</b><i style="height:80%"></i></div>
       </div>
-      <div class="steplab" style="grid-template-columns:repeat(3,1fr)"><span>전</span><span>후 (1차)</span><span>보강 뒤 (2차)</span></div>
-      <p class="small" style="margin-top:6px">전략 후보 수</p>
-      <div class="stepbars" style="grid-template-columns:repeat(3,1fr);height:110px;margin-top:18px">
-        <div><b>6</b><i style="height:40%"></i></div>
-        <div><b>14</b><i style="height:93%"></i></div>
-        <div><b>15</b><i style="height:100%"></i></div>
-      </div>
-      <div class="steplab" style="grid-template-columns:repeat(3,1fr)"><span>전</span><span>후 (1차)</span><span>보강 뒤 (2차)</span></div>
-      <p class="small" style="margin-top:6px">쓴 출처 주소 수 (모두 1·2단계 자료 안의 주소)</p>
+      <div class="steplab" style="grid-template-columns:repeat(3,1fr);font-size:19px"><span>전</span><span>후</span><span>보강 뒤</span></div>
+      <p class="small" style="margin-top:8px">전략 후보 수 (보강 뒤는 다섯 묶음으로 정리)</p>
     </div>
     <div>
+      <h2>좋아진 점</h2>
       <ul>
-        <li><b>네 갈래가 다 나옴</b> — 의미·감성 6 · 사용자 4 · 기술 3 · 시장 2</li>
-        <li><b>후보마다</b> 근거 · 장점 · 단점. 약한 근거엔 "(약함)"</li>
-        <li><b>논리가 이어짐</b> — 고른 전략 → POV → 가치 제안 → 성공 기준</li>
-        <li>부딪치는 전략도 찾음 — "드러내기"와 "덜어내기" → "보여 주는 것은 하나만"</li>
+        <li>네 갈래가 다 나왔다</li>
+        <li>후보마다 근거 · 장점 · 단점</li>
+        <li>출처 6개 → 15개</li>
+        <li>왜 이 방향인지 따라갈 수 있다</li>
+      </ul>
+      <p class="small" style="margin-top:18px">조건: 헌장 · 1·2단계 자료 · 모델이 같다</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 보강 -->
+<section class="slide" data-at="6">
+  <h1>새로 생긴 문제를 보강했다</h1>
+  <table class="mid">
+    <tr><th>문제</th><th>보강</th><th style="width:170px">결과</th></tr>
+    <tr><td>헌장 조건이 성공 기준에서 빠짐</td><td>조건을 하나도 빠뜨리지 않고 잰다</td><td>단정 못 함</td></tr>
+    <tr><td>고른 전략이 다음 단계로 안 넘어감</td><td>요약 맨 앞에 넣는다</td><td><mark>풀림</mark></td></tr>
+    <tr><td>비슷한 후보가 많음</td><td>묶음으로 나눈다</td><td><mark>풀림</mark></td></tr>
+    <tr><td>전략이 말없이 빠짐</td><td>뺀 이유를 적는다</td><td>일부만</td></tr>
+  </table>
+  <p class="small" style="margin-top:auto">"단정 못 함": 두 번째에는 고른 전략이 달라서 보강 덕분인지 알 수 없다</p>
+</section>
+
+<!-- 9 고른 전략 + 남은 것 -->
+<section class="slide" data-at="6">
+  <h1>내가 고른 전략과 남은 일</h1>
+  <div class="cols big">
+    <div>
+      <h2>고른 전략</h2>
+      <div class="chips"><span class="chip hl">한 가지를 극단으로 밀기</span><span class="chip">쓰고 난 뒤의 불편 없애기</span><span class="chip">덜어내기</span></div>
+      <p style="margin-top:14px">"같은 단계면 언제나 같은 색"<br>하나를 끝까지 지킨다</p>
+      <p class="small"><b>이유</b> — 그게 가장 좋은 디자인이니까.</p>
+    </div>
+    <div>
+      <h2>남은 일</h2>
+      <ul>
+        <li>돌릴 때마다 후보가 조금씩 다르다</li>
+        <li>1인 가구 전략이 안 나온다</li>
+        <li>1단계를 다시 돌려 효과 보기</li>
+        <li>5단계에서 전략마다 아이디어 내기</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 16 ⑥ 새 문제와 보강 -->
-<section class="slide" data-at="6">
-  <h1>⑥ 새로 생긴 문제를 보고 네 가지를 보강했습니다</h1>
-  <table>
-    <tr><th>1차에서 나온 문제</th><th style="width:46%">보강</th></tr>
-    <tr><td>헌장의 "일정한 굽기"가 성공 기준에서 빠짐</td><td>헌장의 물리 조건을 <mark>하나도 빠뜨리지 않고</mark> 재게 함</td></tr>
-    <tr><td>고른 전략이 다음 단계 요약에서 잘림 (500자 제한)</td><td>"고른 전략" 줄을 요약 <mark>맨 앞</mark>에, 후보 표는 뺌</td></tr>
-    <tr><td>이름만 15개, 묶으면 다섯 갈래 정도</td><td>비슷한 전략끼리 <mark>묶고</mark> 묶음 사이 차이를 적음</td></tr>
-    <tr><td>1인 가구 전략 같은 것이 말없이 빠짐</td><td><mark>"아깝게 뺀 전략"</mark>과 이유를 적음</td></tr>
-  </table>
-  <p class="small" style="margin-top:auto">안 고친 것: 성공 기준 검사가 문서 전체의 번호 줄을 세는 문제 (표로 쓰면 0개로 셈) — 저장점 44번 뒤</p>
-</section>
-
-<!-- 17 ⑥ 보강 뒤 -->
-<section class="slide" data-at="6">
-  <h1>⑥ 보강한 뒤 다시 돌린 결과</h1>
-  <table>
-    <tr><th>문제</th><th>2차 결과</th><th style="width:270px">보강 덕분이라고 말할 수 있나</th></tr>
-    <tr><td>헌장 조건이 빠짐</td><td>세 조건을 모두 잼</td><td><b>단정 못 함</b> — 고른 전략이 달랐다</td></tr>
-    <tr><td>고른 전략이 안 넘어감</td><td>요약 맨 앞에 들어감</td><td>말할 수 있음 (코드로 확인)</td></tr>
-    <tr><td>비슷한 후보가 많음</td><td>12개를 다섯 묶음으로</td><td>말할 수 있음</td></tr>
-    <tr><td>이유 없이 빠진 전략</td><td>여섯 개에 뺀 이유</td><td>일부만 — 1인 가구 전략은 또 안 나옴</td></tr>
-    <tr><td>지금의 토스터를 낫게만 함</td><td>그대로</td><td>고치지 않음</td></tr>
-  </table>
-  <div class="proof">
-    <b class="k">2차 묶음</b>
-    <div><p>A 결과를 믿고 맡기기 · B 걸리지 않고 남지 않기 · C 꺼내 두는 오브제 · D 아침의 작은 의식 · E 시장 빈자리</p></div>
-  </div>
-</section>
-
-<!-- 18 내가 고른 전략 -->
-<section class="slide" data-at="6">
-  <h1>내가 고른 전략</h1>
-  <div class="ba">
-    <div class="before" style="border-left-color:var(--rest)">
-      <h2 style="color:var(--ink2)">1차</h2>
-      <div class="chips"><span class="chip same">쓰고 난 뒤의 불편 없애기</span><span class="chip same">작동을 드러내기</span><span class="chip same">덜어내기</span></div>
-    </div>
-    <div class="after">
-      <h2>2차</h2>
-      <div class="chips"><span class="chip hl">43 한 가지를 극단으로 밀기</span><span class="chip">30 쓰고 난 뒤의 불편 없애기</span><span class="chip">2 덜어내기</span></div>
-      <p style="margin-top:14px">"같은 단계면 같은 색"이라는 약속 하나를 끝까지 밀고, 그 약속을 가리는 것 — 빵가루, 뒷정리, 쓸데없는 기능 — 을 덜어 낸다.</p>
-    </div>
-  </div>
-  <div class="proof">
-    <b class="k">고른 이유</b>
-    <div><p>그게 가장 좋은 디자인이니까.</p></div>
-  </div>
-</section>
-
-<!-- 19 남은 문제 -->
-<section class="slide" data-at="6">
-  <h1>남은 문제와 다음에 할 일</h1>
-  <ul class="left">
-    <li><div>돌릴 때마다 후보가 조금씩 달라진다 <span>— 1차의 "기술 숨기기"가 2차엔 뺀 목록에도 없음</span></div><em>남음</em></li>
-    <li><div>1인 가구 자료(36.1%)가 있는데 "혼자/같이 바꾸기" 전략이 안 나온다</div><em>남음</em></li>
-    <li><div>"빵을 내리는 동작"처럼 지금의 팝업 토스터를 전제로 한 문장 <span>— 5단계 발상을 좁힐 수 있다</span></div><em>남음</em></li>
-    <li><div>다섯째 성공 기준이 다음 단계 요약에서 잘린다</div><em>남음</em></li>
-    <li><div>1단계를 다시 돌려 "기회 전부 나열"의 효과 보기</div><em>다음</em></li>
-    <li><div>5단계에서 고른 전략마다 아이디어를 따로 내게 하기</div><em>다음</em></li>
-    <li><div>"왜 이 물건이어야 하나"에서 출발하는 전략도 후보에 넣기</div><em>다음</em></li>
-  </ul>
-</section>
-
-<!-- 20 출처 -->
+<!-- 10 출처 -->
 <section class="slide" data-at="">
-  <h1>출처와 자료</h1>
-  <div class="cols" style="font-size:16px;line-height:1.45">
+  <h1>출처</h1>
+  <div class="cols" style="font-size:18px;line-height:1.55">
     <div>
-      <p><b>OXO</b> cooperhewitt.org (2013·2015) · slate.com · id.iit.edu · en.wikipedia.org</p>
-      <p><b>워크맨</b> spectrum.ieee.org · time.com · nippon.com/fr</p>
-      <p><b>딤채</b> ajunews.com (2020) · news.tf.co.kr · weekly.khan.co.kr</p>
-      <p><b>스와치</b> mentalfloss.com · swissinfo.ch</p>
-      <p><b>지샥</b> nippon.com/en · dezeen.com</p>
-      <p><b>다이슨</b> machinedesign.com · metropolismag.com · en.wikipedia.org</p>
-      <p><b>발뮤다</b> digitaltrends.com · designboom.com · core77.com · en.wikipedia.org</p>
-      <p><b>인스탁스</b> fujifilm.com · digitalcameraworld.com · fujirumors.com</p>
-      <p><b>에어론</b> slate.com · hermanmiller.com · en.wikipedia.org</p>
-      <p><b>더 프레임</b> samsung.com · designboom.com · irishtimes.com · choice.com.au</p>
+      <p><b>OXO</b> Cooper Hewitt · Slate · IIT</p>
+      <p><b>워크맨</b> IEEE Spectrum · TIME · nippon.com</p>
+      <p><b>딤채</b> 아주경제 · 더팩트 · 주간경향</p>
+      <p><b>스와치</b> Mental Floss · swissinfo</p>
+      <p><b>지샥</b> nippon.com · Dezeen</p>
     </div>
     <div>
-      <h2>함께 내는 파일</h2>
-      <ul>
-        <li><code>분석_기존3단계.md</code> — ①</li>
-        <li><code>사례분석_대표10.md</code> — ② (전체 주소 포함)</li>
-        <li><code>조사_전략사례.md</code> — ③ 62가지 · 출처 145개</li>
-        <li><code>비교_3단계전후.md</code> — ⑤⑥</li>
-        <li><code>outputs/토스터_1</code> · <code>_전략</code> · <code>_전략2</code></li>
-      </ul>
-      <p class="small" style="margin-top:14px">다이슨 판매 1위는 위키백과, 더 프레임 100만 대는 삼성 발표로만 확인했다.</p>
+      <p><b>다이슨</b> Machine Design · Metropolis · 위키백과</p>
+      <p><b>발뮤다</b> Digital Trends · designboom · Core77</p>
+      <p><b>인스탁스</b> 후지필름 · Digital Camera World</p>
+      <p><b>에어론</b> Slate · 허먼 밀러</p>
+      <p><b>더 프레임</b> 삼성 · designboom · CHOICE</p>
     </div>
   </div>
+  <p class="small" style="margin-top:auto">자세한 판(20장)과 전체 주소: 저장소의 <code>full.html</code> · 한 번씩 돌린 비교이고 제품은 토스터 하나다</p>
 </section>
 
 </div>
@@ -569,7 +340,7 @@ table.tight td,table.tight th{padding:6px 12px 6px 0}
   slides.forEach(function(s,i){
     var at=(s.dataset.at||'').split(',');
     var f=document.createElement('footer');f.className='rail';
-    f.innerHTML='<ol aria-label="이 장이 다루는 단계">'+STAGES.map(function(x){return '<li data-t="'+x+'"'+(at.indexOf(x)>-1?' class="at"':'')+'>'+'①②③④⑤⑥'.charAt(+x-1)+' '+['분석','조사','체계화','적용','재실행','비교·보강'][+x-1]+'</li>';}).join('')+'</ol>'+
+    f.innerHTML='<ol aria-label="이 장이 다루는 단계">'+STAGES.map(function(x){return '<li data-t="'+x+'"'+(at.indexOf(x)>-1?' class="at"':'')+'>'+'①②③④⑤⑥'.charAt(+x-1)+' '+['문제','사례','전략 62','고친 것','비교','보강'][+x-1]+'</li>';}).join('')+'</ol>'+
       (i>0?'<span class="key"><s>빨간 줄</s>고치기 전<mark>노란 칠</mark>고친 뒤</span>':'')+
       '<span class="pg">'+(i+1)+' / '+slides.length+'</span>';
     s.appendChild(f);
