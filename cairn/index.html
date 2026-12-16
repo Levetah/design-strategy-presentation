@@ -305,7 +305,7 @@ img{display:block}
       <h1 style="font-size:120px">켜면 숨소리,<br>꺼지면 돌.</h1>
       <p class="lead" style="margin-top:44px;color:#ccc">Cairn · 책상 위 질서를 지키는 시원함</p>
     </div>
-    <img class="ph" src="img/concept/3view.jpg">
+    <img class="ph" style="object-fit:contain;background:#fff;padding:40px" src="img/concept/3view.jpg">
   </div>
 </section>
 
@@ -332,7 +332,7 @@ document.querySelectorAll('.dot').forEach(d=>{d.addEventListener('mouseenter',()
 document.querySelectorAll('.flip').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));const o=b.dataset.m==='old';document.getElementById('windOld').style.display=o?'':'none';document.getElementById('windNew').style.display=o?'none':''});
 const FT={studio:'웜그레이 금속 한 덩어리.<br>버튼도, 표시창도, 로고도 없습니다.<br>받침에 올려놓기만 하면 충전됩니다.','3view':'그릴이 위로 30° 기울어 있어<br>바람이 책상 면에 닿지 않습니다.<br>받침이 몸체보다 넓어 쉽게 넘어지지 않습니다.',detail:'소용돌이 모양의 그릴 살.<br>끝을 둥글게 다듬어 손끝에 걸리지 않습니다.',lifestyle:'한 손으로 감싸 들면 그대로 무선.<br>다른 책상으로 들고 갑니다.'};
-function ft(v){document.querySelectorAll('.ftab').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.getElementById('formImg').src=`img/concept/${v}.jpg`;document.getElementById('formTxt').innerHTML=FT[v]}
+function ft(v){document.querySelectorAll('.ftab').forEach(x=>x.classList.toggle('on',x.dataset.v===v));const fi=document.getElementById('formImg');fi.style.objectFit=v==='3view'?'contain':'cover';fi.style.background=v==='3view'?'#fff':'';fi.style.padding=v==='3view'?'40px':'0';document.getElementById('formImg').src=`img/concept/${v}.jpg`;document.getElementById('formTxt').innerHTML=FT[v]}
 document.querySelectorAll('.ftab').forEach(b=>b.onclick=()=>ft(b.dataset.v));ft('studio');
 const SD=[['받침에 내려놓을 때','자석이 마지막 몇 mm를 끌어당겨 제자리에 앉힙니다.','낮고 짧은 "톡". 금속음은 바닥 고무가 눌러 줍니다.',null],
 ['받침에서 들어 올릴 때','자석이 놓아주는 작은 저항만 손에 남습니다.','거의 들리지 않습니다.',null],
