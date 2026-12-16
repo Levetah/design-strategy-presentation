@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cairn — 책상 위 질서를 지키는 데스크 선풍기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 디자인 스킬: ppt-lime-grid (bg #F1F2ED · grey #D8D8D8 · lime #CCF664 · dark #272729 · Pretendard · 반경 40 라운드 카드) */
 :root{--bg:#F1F2ED;--grey:#D8D8D8;--lime:#CCF664;--dark:#272729;--mut:#8E9A7A}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:"Pretendard","Pretendard JP","Malgun Gothic",sans-serif;color:var(--dark);word-break:keep-all}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:"Pretendard Variable","Pretendard","Pretendard JP",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--dark);word-break:keep-all}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;}
 .slide{position:absolute;inset:0;background:var(--bg);padding:120px 60px 60px;display:none;overflow:hidden}
 .slide.on{display:block;animation:in .45s ease}
@@ -110,7 +112,7 @@ img{display:block}
       <h2 style="font-size:64px">검색되는 선풍기는<br>거의 같은 얼굴</h2>
       <p class="note" style="margin:20px 0 30px">"desk fan" 검색 이미지 74장을 같은 기준으로 분석했습니다.</p>
       <svg width="840" height="430" id="bars">
-        <g font-size="22" font-family="Pretendard">
+        <g font-size="22">
           <text x="0" y="40">놓고만 쓰는 고정형</text><rect x="210" y="16" width="0" height="36" rx="18" fill="#272729" data-w="508" data-v="97.3%"/>
           <text x="0" y="110">기능이 드러난 외관</text><rect x="210" y="86" width="0" height="36" rx="18" fill="#272729" data-w="458" data-v="87.8%"/>
           <text x="0" y="180">무광 마감</text><rect x="210" y="156" width="0" height="36" rx="18" fill="#9a9a9a" data-w="416" data-v="79.7%"/>
@@ -130,7 +132,7 @@ img{display:block}
   <div class="hd"><span>OPPORTUNITY</span><span>05</span></div>
   <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:50px">
     <div style="position:relative">
-      <svg width="1060" height="860" id="map" font-family="Pretendard">
+      <svg width="1060" height="860" id="map">
         <rect x="0" y="0" width="1060" height="860" rx="40" fill="#D8D8D8"/>
         <rect x="439" y="40" width="105" height="750" rx="20" fill="#CCF664" opacity=".55"/>
         <text x="491" y="78" text-anchor="middle" font-size="20" font-weight="600">8만~12만 원</text>
@@ -162,7 +164,7 @@ img{display:block}
   <h2>바람을 쏘지 않고,<br>내려앉힙니다</h2>
   <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:40px">
     <div class="card" style="height:620px;padding:0;overflow:hidden;background:#fff">
-      <svg width="100%" height="100%" viewBox="0 0 860 620" font-family="Pretendard" style="display:block">
+      <svg width="100%" height="100%" viewBox="0 0 860 620" style="display:block">
         <defs>
           <marker id="ahG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a9a9a"/></marker>
           <marker id="ahD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#272729"/></marker>
@@ -276,7 +278,7 @@ img{display:block}
         <div class="cb" style="font-size:26px"><span class="lbl">손</span><span id="sTouch"></span></div>
         <div class="cb" style="font-size:26px"><span class="lbl">소리</span><span id="sSound"></span></div>
       </div>
-      <svg width="100%" viewBox="0 0 980 200" style="margin-top:24px;display:block" font-family="Pretendard">
+      <svg width="100%" viewBox="0 0 980 200" style="margin-top:24px;display:block">
         <text x="0" y="22" font-size="20" fill="#777">소음 목표 (dB, 1m 거리)</text>
         <line x1="550" y1="38" x2="550" y2="150" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 6"/>
         <line x1="950" y1="38" x2="950" y2="150" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 6"/>
@@ -315,7 +317,7 @@ img{display:block}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px">
     <div>
       <h2 style="font-size:68px">종이 한 장 옆에<br>놓이는 크기</h2>
-      <svg width="100%" viewBox="0 0 900 640" style="display:block;margin-top:40px" font-family="Pretendard">
+      <svg width="100%" viewBox="0 0 900 640" style="display:block;margin-top:40px">
         <text x="0" y="24" font-size="20" fill="#777">위에서 본 크기 (같은 축척)</text>
         <rect x="20" y="50" width="315" height="446" rx="4" fill="#fff" stroke="#9a9a9a" stroke-width="2"/>
         <line x1="60" y1="110" x2="290" y2="110" stroke="#D8D8D8" stroke-width="6" stroke-linecap="round"/>
