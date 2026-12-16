@@ -1,0 +1,25 @@
+Google 이미지 검색 "desk fan" 결과 (DHS-X 자동 디자인 리서치, 2026-12-02 수집)
+w00.jpg <- image_cache/google_0162a1bc.png
+w01.jpg <- image_cache/google_19377a32.jpg
+w05.jpg <- image_cache/google_375a33a3.jpg
+w06.jpg <- image_cache/google_3a8b55cc.jpg
+w07.jpg <- image_cache/google_413b3f9c.jpg
+w08.jpg <- image_cache/google_56f40cb7.webp
+w09.jpg <- image_cache/google_5a30fecc.webp
+w11.jpg <- image_cache/google_6370f844.jpg
+w12.jpg <- image_cache/google_653b7e87.jpg
+w13.jpg <- image_cache/google_656da768.jpg
+w14.jpg <- image_cache/google_75e4208b.jpg
+w15.jpg <- image_cache/google_855f59f4.jpg
+w16.jpg <- image_cache/google_8bc4f1eb.webp
+w17.jpg <- image_cache/google_92c237b5.webp
+w18.jpg <- image_cache/google_95be874b.webp
+w21.jpg <- image_cache/google_c870145d.png
+w24.jpg <- image_cache/google_dc01545b.jpg
+w25.jpg <- image_cache/google_dd282f96.jpg
+w26.jpg <- image_cache/google_e474ad42.png
+w27.jpg <- image_cache/google_e6f66047.jpg
+w28.jpg <- image_cache/google_ef3a8fe1.png
+w29.jpg <- image_cache/google_f0d3cf6d.webp
+w36.jpg <- image_cache/pinterest_21955482.jpg
+w43.jpg <- image_cache/pinterest_4937cce5.jpg

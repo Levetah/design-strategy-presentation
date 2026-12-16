@@ -2,7 +2,7 @@
 
 제품디자인 수업 기말 과제 발표입니다. 2026-12-16, 김태승.
 
-**▶ 발표 보기 (12장): https://levetah.github.io/design-strategy-presentation/cairn/**
+**▶ 발표 보기 (14장): https://levetah.github.io/design-strategy-presentation/cairn/**
 
 클릭하거나 방향키 ← → 로 넘깁니다. 전체 화면은 F11입니다.
 
@@ -24,6 +24,6 @@ AI 디자인 하네스(DHS-X)로 데스크 선풍기 프로젝트를 Phase 1(시
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 발표 (12장, 클릭으로 넘김, 인터랙션 포함) |
-| `img/concept/` | 사람이 그린 컨셉 그림 4장 |
-| `img/web/` | Google 이미지 검색 "desk fan" 결과에서 모은 시장 참고 그림 24장 (시장 분석용 인용) |
+| `index.html` | 발표 (14장, 클릭으로 넘김, 인터랙션 포함) |
+| `img/c5/` · `img/c1/` | 사람이 그린 컨셉 그림 (최종안 · 후보 1) |
+| `img/web/` | Google 이미지 검색 "desk fan" 결과에서 모은 선풍기 사진 24장 (시장 분석용 인용, 원본 파일명은 `img/web/출처.txt`) |
