@@ -6,6 +6,8 @@
 
 자세한 판 (20장): https://levetah.github.io/design-strategy-presentation/full.html
 
+**▶ 기말 과제 (2026-12-16) — Cairn 데스크 선풍기 (12장): https://levetah.github.io/design-strategy-presentation/cairn/**
+
 방향키 ← → 또는 화면 오른쪽 위 버튼으로 넘깁니다. 전체 화면은 F11입니다.
 
 ---

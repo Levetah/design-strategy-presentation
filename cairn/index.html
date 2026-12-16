@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairn — 책상 위 질서를 지키는 데스크 선풍기</title>
+<style>
+/* 디자인 스킬: ppt-lime-grid (bg #F1F2ED · grey #D8D8D8 · lime #CCF664 · dark #272729 · Pretendard · 반경 40 라운드 카드) */
+:root{--bg:#F1F2ED;--grey:#D8D8D8;--lime:#CCF664;--dark:#272729;--mut:#8E9A7A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:"Pretendard","Pretendard JP","Malgun Gothic",sans-serif;color:var(--dark);word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;}
+.slide{position:absolute;inset:0;background:var(--bg);padding:120px 60px 60px;display:none;overflow:hidden}
+.slide.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide.dk{background:var(--dark);color:#fff}
+.hd{position:absolute;top:40px;left:62px;right:62px;display:flex;justify-content:space-between;font-size:22px;font-weight:600;letter-spacing:.12em}
+.dk .hd{color:#9A9A9A}
+h1{font-weight:400;font-size:100px;line-height:1.0;letter-spacing:-2px}
+h2{font-weight:400;font-size:72px;line-height:1.08;letter-spacing:-1.5px}
+.lead{font-size:30px;line-height:1.5}
+.card{border-radius:40px;background:var(--grey);padding:36px}
+.card.l{background:var(--lime)}.card.d{background:var(--dark);color:#fff}
+.ct{font-size:38px;font-weight:500;line-height:1.2}
+.cb{font-size:24px;line-height:1.5;margin-top:14px}
+.num{font-size:44px;font-weight:600}
+.pill{display:inline-block;border:2px solid var(--dark);border-radius:26px;padding:8px 24px;font-size:22px;font-weight:500}
+.pill.l{background:var(--lime);border-color:var(--lime)}
+.dk .pill{border-color:#fff;color:#fff}
+.src{position:absolute;bottom:22px;left:62px;right:62px;font-size:16px;color:#888}
+.grid{display:grid;gap:20px}
+img{display:block}
+.ph{border-radius:40px;object-fit:cover;width:100%;height:100%;background:#ddd}
+.note{font-size:20px;color:#777}
+.hl{background:var(--lime);padding:0 10px}
+/* nav */
+#nav{position:fixed;bottom:18px;right:24px;display:flex;gap:10px;align-items:center;z-index:9;color:#aaa;font:600 14px Pretendard}
+#nav button{width:42px;height:42px;border-radius:21px;border:0;background:var(--lime);font-size:20px;cursor:pointer}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--lime);transition:width .3s;z-index:9}
+.hint{position:fixed;bottom:22px;left:24px;color:#888;font:14px Pretendard;z-index:9}
+/* interactions */
+.tab{cursor:pointer}
+.tab.on{background:var(--lime);border-color:var(--lime)}
+.flip{cursor:pointer;transition:transform .2s}
+.flip:hover{transform:translateY(-6px)}
+.flip .back{display:none}
+.flip.open .back{display:block}
+.flip.open .front-hint{display:none}
+.dot{cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:var(--dark);color:#fff;border-radius:16px;padding:12px 18px;font-size:20px;display:none;white-space:nowrap}
+.wind{stroke:var(--lime);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:30 24;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-54}}
+.mode{cursor:pointer}
+.lbl{font-weight:700;margin-right:10px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide dk on">
+  <div class="hd"><span>DESK FAN CONCEPT</span><span>01</span></div>
+  <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:40px;height:100%">
+    <div style="display:flex;flex-direction:column;justify-content:space-between;padding:30px 0 20px">
+      <div>
+        <span class="pill l" style="color:var(--dark)">데스크 선풍기 · 99,000원</span>
+        <h1 style="margin-top:56px;font-size:200px;letter-spacing:-6px">Cairn</h1>
+        <p class="lead" style="margin-top:36px;font-size:44px;line-height:1.3">켜면 숨소리,<br>꺼지면 돌.</p>
+      </div>
+      <p style="font-size:22px;color:#9A9A9A">책상 위 질서를 지키는 데스크 선풍기</p>
+    </div>
+    <img class="ph" src="img/concept/studio.jpg" alt="Cairn 스튜디오 렌더">
+  </div>
+</section>
+
+<!-- 2 문제 -->
+<section class="slide">
+  <div class="hd"><span>PROBLEM</span><span>02</span></div>
+  <h2>시원해지는 대신,<br>책상이 흐트러집니다</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:60px;height:500px">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><span class="num">01</span><div><div class="ct">종이가 날린다</div><div class="cb">바람이 책상 면을 쓸고 지나갑니다.<br>그래서 다들 선풍기를 비스듬히 돌려 둡니다.</div></div></div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><span class="num">02</span><div><div class="ct">소리가 새어 나간다</div><div class="cb">바람은 옆자리로, 모터 소리는 회의 마이크로.<br>가장 약한 바람에서도 제품마다 최대 21dB 차이가 납니다.</div></div></div>
+    <div class="card d" style="display:flex;flex-direction:column;justify-content:space-between"><span class="num" style="color:var(--lime)">03</span><div><div class="ct" style="color:var(--lime)">결국 치운다</div><div class="cb">선 정리도, 그릴 청소도 번거롭습니다.<br>하루 대부분은 꺼진 채 자리만 차지합니다.</div></div></div>
+  </div>
+  <p class="lead" style="margin-top:44px">세 불편의 뿌리는 하나입니다. <b class="hl">시원함을 얻는 대가로 책상의 질서를 내주고 있습니다.</b></p>
+  <div class="src">출처 · 사용자 여정 분석(Phase 2) · 한국소비자원 선풍기 시험 결과(서울시 미디어허브 보도)</div>
+</section>
+
+<!-- 3 시장 -->
+<section class="slide">
+  <div class="hd"><span>MARKET</span><span>03</span></div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:50px;height:100%">
+    <div class="grid" style="grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px;align-content:start">
+      <img class="ph" style="border-radius:20px" src="img/web/google_0162a1bc.png"><img class="ph" style="border-radius:20px" src="img/web/google_19377a32.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_1a8b8e7d.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_2c48e6d6.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_2d6de02c.webp"><img class="ph" style="border-radius:20px" src="img/web/google_375a33a3.jpg">
+      <img class="ph" style="border-radius:20px" src="img/web/google_3a8b55cc.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_413b3f9c.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_56f40cb7.webp"><img class="ph" style="border-radius:20px" src="img/web/google_5a30fecc.webp"><img class="ph" style="border-radius:20px" src="img/web/google_5d784092.webp"><img class="ph" style="border-radius:20px" src="img/web/google_6370f844.jpg">
+      <img class="ph" style="border-radius:20px" src="img/web/google_653b7e87.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_656da768.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_75e4208b.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_855f59f4.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_8bc4f1eb.webp"><img class="ph" style="border-radius:20px" src="img/web/google_92c237b5.webp">
+      <img class="ph" style="border-radius:20px" src="img/web/google_95be874b.webp"><img class="ph" style="border-radius:20px" src="img/web/google_a36e6996.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_bd30dc92.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_c870145d.png"><img class="ph" style="border-radius:20px" src="img/web/google_d353951e.jpg"><img class="ph" style="border-radius:20px" src="img/web/google_daf79a3a.png">
+    </div>
+    <div>
+      <h2 style="font-size:64px">74개의 선풍기,<br>거의 같은 얼굴</h2>
+      <p class="note" style="margin:20px 0 30px">시중 데스크 팬 74개를 같은 기준으로 분석했습니다.</p>
+      <svg width="840" height="430" id="bars">
+        <g font-size="22" font-family="Pretendard">
+          <text x="0" y="40">책상에 고정</text><rect x="210" y="16" width="0" height="36" rx="18" fill="#272729" data-w="508" data-v="97.3%"/>
+          <text x="0" y="110">기능이 드러난 외관</text><rect x="210" y="86" width="0" height="36" rx="18" fill="#272729" data-w="458" data-v="87.8%"/>
+          <text x="0" y="180">무광 마감</text><rect x="210" y="156" width="0" height="36" rx="18" fill="#9a9a9a" data-w="416" data-v="79.7%"/>
+          <text x="0" y="250">각진 기하 형태</text><rect x="210" y="226" width="0" height="36" rx="18" fill="#9a9a9a" data-w="416" data-v="79.7%"/>
+          <text x="0" y="320">두 가지 색</text><rect x="210" y="296" width="0" height="36" rx="18" fill="#9a9a9a" data-w="395" data-v="75.7%"/>
+          <text x="0" y="390">플라스틱</text><rect x="210" y="366" width="0" height="36" rx="18" fill="#9a9a9a" data-w="240" data-v="45.9%"/>
+        </g>
+      </svg>
+      <div class="card l" style="margin-top:20px;padding:28px 34px"><div class="ct" style="font-size:30px">비어 있는 자리: 금속, 새틴,<br>그리고 꺼져 있어도 두고 싶은 물건</div></div>
+    </div>
+  </div>
+  <div class="src">이미지 · Google 이미지 검색 "desk fan" 결과 74장 중 24장 (DHS-X 자동 디자인 리서치) · 수치 · 같은 74장의 형태·CMF 분석</div>
+</section>
+
+<!-- 4 기회 -->
+<section class="slide">
+  <div class="hd"><span>OPPORTUNITY</span><span>04</span></div>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:50px">
+    <div style="position:relative">
+      <svg width="1060" height="860" id="map">
+        <rect x="0" y="0" width="1060" height="860" rx="40" fill="#D8D8D8"/>
+        <rect x="250" y="40" width="200" height="760" rx="30" fill="#CCF664" opacity=".55"/>
+        <text x="350" y="80" text-anchor="middle" font-size="22" font-weight="600">8만~12만 원</text>
+        <line x1="60" y1="790" x2="1010" y2="790" stroke="#272729" stroke-width="2"/>
+        <line x1="60" y1="790" x2="60" y2="60" stroke="#272729" stroke-width="2"/>
+        <text x="1010" y="830" text-anchor="end" font-size="20">가격 →</text>
+        <text x="80" y="60" font-size="20">두고 싶은 물건 ↑</text>
+        <text x="80" y="770" font-size="20">기능이 드러난 가전</text>
+        <g font-size="19" font-family="Pretendard">
+          <g class="dot" data-t="신일 SIF-R100TS · 29,800원"><circle cx="110" cy="700" r="16" fill="#272729"/><text x="132" y="706">신일</text></g>
+          <g class="dot" data-t="Vornado Zippi · $23.49"><circle cx="130" cy="650" r="16" fill="#272729"/><text x="152" y="656">Zippi</text></g>
+          <g class="dot" data-t="MUJI 저소음 USB 팬 · $39.90 · 31~37dB"><circle cx="190" cy="540" r="16" fill="#272729"/><text x="212" y="546">MUJI USB</text></g>
+          <g class="dot" data-t="Vornado 530B · 98,000원"><circle cx="320" cy="660" r="16" fill="#272729"/><text x="342" y="666">530B</text></g>
+          <g class="dot" data-t="Vornado 633B · 128,000원"><circle cx="420" cy="640" r="16" fill="#272729"/><text x="442" y="646">633B</text></g>
+          <g class="dot" data-t="MUJI 서큘레이터 · $89.90"><circle cx="400" cy="520" r="16" fill="#272729"/><text x="422" y="526">MUJI 서큘</text></g>
+          <g class="dot" data-t="BALMUDA GreenFan C2 · 279,000원"><circle cx="620" cy="400" r="16" fill="#272729"/><text x="642" y="406">GreenFan C2</text></g>
+          <g class="dot" data-t="Dyson Pure Cool Me · $349.99"><circle cx="760" cy="300" r="16" fill="#272729"/><text x="782" y="306">Dyson</text></g>
+          <g class="dot" data-t="BALMUDA GreenFan S · 599,000원 · 최저 13dB"><circle cx="950" cy="250" r="16" fill="#272729"/><text x="880" y="225">GreenFan S</text></g>
+          <g class="dot" data-t="Cairn · 99,000원"><circle cx="350" cy="170" r="26" fill="#CCF664" stroke="#272729" stroke-width="4"/><text x="350" y="130" text-anchor="middle" font-size="28" font-weight="600">Cairn</text></g>
+        </g>
+      </svg>
+      <div id="tip"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <h2>10만 원대에는<br>두고 싶은<br>선풍기가 없습니다</h2>
+      <p class="lead" style="margin-top:34px">3만 원대 기능형과 30만 원이 넘는 프리미엄.<br>그 사이가 비어 있습니다.<br><b>Cairn은 그 자리, 99,000원에 섭니다.</b></p>
+      <p class="note" style="margin-top:34px">점에 마우스를 올리면 제품 정보가 보입니다.</p>
+    </div>
+  </div>
+  <div class="src">가격 · 쿠팡, 하이마트, 컬리, SSG, Walmart, muji.us (2026-12-02 조회) · 세로축은 판매 이미지를 보고 정성적으로 배치</div>
+</section>
+
+<!-- 5 전략 -->
+<section class="slide">
+  <div class="hd"><span>STRATEGY</span><span>05</span></div>
+  <h2>바람을 쏘지 않고,<br>내려앉힙니다</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:40px">
+    <div class="card" style="height:620px;position:relative;padding:0;overflow:hidden">
+      <svg width="100%" height="100%" viewBox="0 0 860 620">
+        <rect x="0" y="470" width="860" height="150" fill="#c9c9c3"/>
+        <rect x="120" y="455" width="300" height="16" rx="4" fill="#fff"/><text x="130" y="445" font-size="20">종이</text>
+        <ellipse cx="560" cy="420" rx="80" ry="60" fill="#272729"/><ellipse cx="560" cy="468" rx="110" ry="8" fill="#555"/>
+        <circle cx="700" cy="170" r="60" fill="#fff" stroke="#272729" stroke-width="3"/><text x="700" y="178" text-anchor="middle" font-size="20">얼굴</text>
+        <g id="windOld" style="display:none"><path class="wind" style="stroke:#e05a3a" d="M470 430 C 380 440, 300 455, 120 458"/><path class="wind" style="stroke:#e05a3a" d="M470 410 C 380 420, 260 430, 60 440"/></g>
+        <g id="windNew"><path class="wind" d="M600 380 C 640 300, 660 250, 680 230"/><path class="wind" d="M580 375 C 600 280, 640 200, 660 120"/><path class="wind" d="M620 385 C 680 320, 720 260, 760 220"/></g>
+      </svg>
+      <div style="position:absolute;top:26px;left:26px;display:flex;gap:10px">
+        <span class="pill tab mode" data-m="old">보통 선풍기</span><span class="pill tab mode on" data-m="new">Cairn</span>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;align-content:start">
+      <div class="card"><div class="ct" style="font-size:32px">바람</div><div class="cb">위로 30°.<br>종이 대신 이마에 닿습니다.</div></div>
+      <div class="card"><div class="ct" style="font-size:32px">소리</div><div class="cb">회전음 대신 숨소리.<br>목표 25dB 이하.</div></div>
+      <div class="card"><div class="ct" style="font-size:32px">손</div><div class="cb">묵직하고 서늘하게.<br>툭 쳐도 제자리로.</div></div>
+      <div class="card l"><div class="ct" style="font-size:32px">꺼졌을 때</div><div class="cb">버튼도 선도 없는<br>돌 하나.</div></div>
+      <div class="card d" style="grid-column:span 2"><div class="cb" style="margin:0 0 10px;font-size:20px;color:#aaa">성공 기준</div><div class="cb" style="margin:0;font-size:24px;color:var(--lime)">종이는 그대로 · 옆자리는 조용히 · 툭 쳐도 선다 · 꺼져도 남는다 · 옮기고 닦기 쉽다</div></div>
+    </div>
+  </div>
+  <div class="src">왼쪽 버튼으로 바람 방향을 비교해 보세요 · 출처 · 전략 정의(Phase 3)</div>
+</section>
+
+<!-- 6 발상 -->
+<section class="slide">
+  <div class="hd"><span>IDEATION</span><span>06</span></div>
+  <h2>28개의 아이디어,<br>남은 것은 하나</h2>
+  <p class="note" style="margin:16px 0 30px">28 → 8 → 2 → 1 · 카드를 눌러 보세요. 고르는 순간은 모두 사람이 결정했습니다.</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:300px">
+    <div class="card flip"><span class="num">#1</span><div class="ct" style="margin-top:20px">조약돌 숨결</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">마지막 두 안까지 갔지만, 선을 숨기는 방법이 약했습니다.</div></div>
+    <div class="card flip"><span class="num">#2</span><div class="ct" style="margin-top:20px">뱅커스 링</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">바람은 좋지만, 꺼지면 평범합니다.</div></div>
+    <div class="card flip"><span class="num">#3</span><div class="ct" style="margin-top:20px">오뚝이 팬</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">넘어지지는 않지만, 흔들림이 거슬립니다.</div></div>
+    <div class="card flip"><span class="num">#11</span><div class="ct" style="margin-top:20px">두 겹 그릇</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">아름답지만, 분해해서 닦기가 복잡합니다.</div></div>
+    <div class="card l flip"><span class="num">#6</span><div class="ct" style="margin-top:20px">Cairn</div><div class="cb front-hint note" style="color:#556">받침 위 돌 · 눌러 보기</div><div class="cb back">선정. 선은 받침에만, 몸체는 올려놓기만. 옮기기, 안정, 선 정리를 한 번에 풉니다.</div></div>
+    <div class="card flip"><span class="num">#20</span><div class="ct" style="margin-top:20px">흡입·토출 뒤집기</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">구조만 살려 Cairn에 담았습니다.</div></div>
+    <div class="card flip"><span class="num">#4</span><div class="ct" style="margin-top:20px">당김줄 팬</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">조작 방식 아이디어로 따로 남겨 둡니다.</div></div>
+    <div class="card flip"><span class="num">#25</span><div class="ct" style="margin-top:20px">곰보 몸체</div><div class="cb front-hint note">눌러 보기</div><div class="cb back">미니멀한 방향과 맞지 않아 보류했습니다.</div></div>
+  </div>
+  <div class="src">출처 · 발산·수렴(Phase 5) · 컨셉 선택과 최종 선택은 사람이 직접 결정</div>
+</section>
+
+<!-- 7 형태 -->
+<section class="slide">
+  <div class="hd"><span>FORM</span><span>07</span></div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:50px;height:880px">
+    <img id="formImg" class="ph" style="height:880px" src="img/concept/studio.jpg">
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span class="pill tab ftab on" data-v="studio">전체</span><span class="pill tab ftab" data-v="3view">3면도</span><span class="pill tab ftab" data-v="detail">디테일</span><span class="pill tab ftab" data-v="lifestyle">사용 장면</span>
+      </div>
+      <h2 style="margin-top:44px;font-size:68px">아래는 넓게,<br>얼굴은 위로</h2>
+      <div id="formTxt" class="lead" style="margin-top:30px"></div>
+      <div class="card d" style="margin-top:auto"><span class="pill" style="border-color:var(--lime);color:var(--lime);font-size:18px">형태 구간 · 직접 하기</span><div class="cb" style="font-size:22px">형태는 사람이 그렸습니다.<br>AI는 그림을 그리지 않고, 그림이 앞 단계의 기준과 맞는지만 확인했습니다.</div></div>
+    </div>
+  </div>
+  <div class="src">이미지 · 디자이너가 직접 그린 컨셉 렌더</div>
+</section>
+
+<!-- 8 경험 -->
+<section class="slide">
+  <div class="hd"><span>EXPERIENCE</span><span>08</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:50px">
+    <img class="ph" style="height:880px" src="img/concept/lifestyle.jpg">
+    <div>
+      <h2 style="font-size:68px">놓으면 '톡',<br>들면 고요</h2>
+      <p class="note" style="margin:16px 0 26px">순간을 눌러 보세요.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span class="pill tab stab on" data-i="0">내려놓기</span><span class="pill tab stab" data-i="1">들어 올리기</span><span class="pill tab stab" data-i="2">켜기</span><span class="pill tab stab" data-i="3">가장 약하게</span><span class="pill tab stab" data-i="4">툭 치기</span><span class="pill tab stab" data-i="5">가장 세게</span>
+      </div>
+      <div class="card l" style="margin-top:30px;min-height:310px">
+        <div class="ct" id="sT"></div>
+        <div class="cb" style="font-size:26px"><span class="lbl">손</span><span id="sTouch"></span></div>
+        <div class="cb" style="font-size:26px"><span class="lbl">소리</span><span id="sSound"></span></div>
+      </div>
+      <svg width="100%" height="150" style="margin-top:24px">
+        <text x="0" y="30" font-size="20">소음 목표</text>
+        <rect x="0" y="50" width="980" height="28" rx="14" fill="#D8D8D8"/>
+        <rect x="0" y="50" width="0" height="28" rx="14" fill="#272729" id="dbBar"/>
+        <text x="0" y="118" font-size="18" fill="#666">0 dB</text><text x="980" y="118" font-size="18" fill="#666" text-anchor="end">50 dB</text>
+        <text id="dbV" x="80" y="118" font-size="22" font-weight="600"></text>
+      </svg>
+    </div>
+  </div>
+  <div class="src">출처 · 감각 설계(Phase 5+) · 소음 목표는 가장 약할 때 25dB(A), 가장 셀 때 35dB(A) 이하</div>
+</section>
+
+<!-- 9 CMF -->
+<section class="slide">
+  <div class="hd"><span>CMF</span><span>09</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px">
+    <img class="ph" style="height:880px" src="img/concept/detail.jpg">
+    <div class="grid" style="grid-template-rows:auto 1fr 1fr 1fr">
+      <h2 style="font-size:68px">꺼져 있어도<br>아름다운 이유</h2>
+      <div class="card l"><div class="cb" style="margin:0;font-size:20px">COLOR</div><div class="ct">강돌 회색</div><div class="cb">몸체부터 받침까지 웜그레이 한 가지.<br>바닥 링만 한 톤 어둡게.</div></div>
+      <div class="card"><div class="cb" style="margin:0;font-size:20px">MATERIAL</div><div class="ct">알루미늄 + 재생 플라스틱</div><div class="cb">겉은 알루미늄, 그릴 살은 같은 색으로 칠한 재생 플라스틱.<br>바닥의 아연 추가 무게중심을 잡습니다.</div></div>
+      <div class="card"><div class="cb" style="margin:0;font-size:20px">FINISH</div><div class="ct">비드블라스트 새틴</div><div class="cb">고운 모래 같은 결.<br>지문이 잘 남지 않습니다.</div></div>
+    </div>
+  </div>
+  <div class="src">출처 · 소재 검토(Phase 4) · CMF 방향(Phase 5+)</div>
+</section>
+
+<!-- 10 형태 점검 -->
+<section class="slide">
+  <div class="hd"><span>FORM CHECK</span><span>10</span></div>
+  <h2>더할 것도, 뺄 것도 없게</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:50px">
+    <div class="card"><div style="font-size:130px;line-height:1">1</div><div class="ct" style="font-size:30px;margin-top:20px">덩어리</div><div class="cb">몸체 하나.<br>받침은 6mm 판일 뿐입니다.</div></div>
+    <div class="card"><div style="font-size:130px;line-height:1">1</div><div class="ct" style="font-size:30px;margin-top:20px">강조점</div><div class="cb">위를 향한 그릴.</div></div>
+    <div class="card"><div style="font-size:130px;line-height:1">0</div><div class="ct" style="font-size:30px;margin-top:20px">이유 없는 선</div><div class="cb">모든 선과 홈에<br>역할이 있습니다.</div></div>
+    <div class="card l"><div style="font-size:130px;line-height:1">3/3</div><div class="ct" style="font-size:30px;margin-top:20px">세 가지 상태</div><div class="cb">쓸 때, 놓여 있을 때,<br>보관할 때.</div></div>
+  </div>
+  <div class="card d" style="margin-top:20px;display:flex;gap:34px;align-items:center">
+    <span class="pill" style="border-color:var(--lime);color:var(--lime);white-space:nowrap">남은 숙제</span>
+    <div class="cb" style="margin:0;font-size:24px">둥근 몸체와 앞면 그릴이 Vornado 탁상형과 일부 닮았습니다. 옆모습을 더 다듬어야 합니다.<br>위로 보낸 바람이 정말 시원한지도 시제품으로 재 봐야 합니다.</div>
+  </div>
+  <div class="src">출처 · 형태 점검표(Phase 5++) · 리스크 검토(Phase 4) · 독립 검토 결과</div>
+</section>
+
+<!-- 11 과정 -->
+<section class="slide dk">
+  <div class="hd"><span>PROCESS</span><span>11</span></div>
+  <h2 style="color:#fff">AI가 채우고, 하네스가 검사하고,<br>사람이 고릅니다</h2>
+  <div class="grid" style="grid-template-columns:repeat(7,1fr);margin-top:70px">
+    <div class="card" style="padding:28px"><div class="num">1</div><div class="cb">시장</div><div class="cb note" style="color:#555">범위 선택</div></div>
+    <div class="card" style="padding:28px"><div class="num">2</div><div class="cb">사용자</div><div class="cb note" style="color:#555">범위 선택</div></div>
+    <div class="card" style="padding:28px"><div class="num">3</div><div class="cb">문제</div></div>
+    <div class="card" style="padding:28px"><div class="num">4</div><div class="cb">소재</div><div class="cb note" style="color:#555">범위 선택</div></div>
+    <div class="card" style="padding:28px"><div class="num">5</div><div class="cb">발상</div><div class="cb note" style="color:#555">컨셉 선택</div></div>
+    <div class="card l" style="padding:28px"><div class="num">5+</div><div class="cb">감각</div><div class="cb note" style="color:#555">최종 선택<br>형태 스케치</div></div>
+    <div class="card" style="padding:28px"><div class="num">5++</div><div class="cb">형태</div></div>
+  </div>
+  <p class="lead" style="margin-top:60px;color:#ccc">검사를 통과해야 다음 단계로 넘어갑니다.<br>고르는 자리는 처음부터 끝까지 사람이 맡았습니다.</p>
+  <div class="src">회색 아래 글씨 = 사람이 결정한 자리</div>
+</section>
+
+<!-- 12 마무리 -->
+<section class="slide dk">
+  <div class="hd"><span>CAIRN</span><span>12</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;height:100%">
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <h1 style="font-size:120px">켜면 숨소리,<br>꺼지면 돌.</h1>
+      <p class="lead" style="margin-top:44px;color:#ccc">Cairn · 책상 위 질서를 지키는 시원함</p>
+    </div>
+    <img class="ph" src="img/concept/3view.jpg">
+  </div>
+</section>
+
+</div>
+<div class="hint">클릭 · → 다음 / ← 이전</div>
+<div id="nav"><span id="pg"></span><button id="pv">‹</button><button id="nx">›</button></div>
+<div id="bar"></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+ document.getElementById('pg').textContent=`${i+1} / ${S.length}`;document.getElementById('bar').style.width=`${(i+1)/S.length*100}%`;
+ if(S[i].querySelector('#bars'))S[i].querySelectorAll('#bars rect').forEach(r=>{r.style.transition='none';r.setAttribute('width',0);setTimeout(()=>{r.style.transition='width .8s';r.setAttribute('width',r.dataset.w)},50)});}
+go(0);
+const inter=e=>e.target.closest('.tab,.flip,.dot,#nav');
+document.addEventListener('click',e=>{if(inter(e))return;go(i+1)});
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(i-1)});
+document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
+document.querySelectorAll('#bars rect').forEach(r=>{const lb=document.createElementNS('http://www.w3.org/2000/svg','text');lb.setAttribute('x',210+ +r.dataset.w+12);lb.setAttribute('y',+r.getAttribute('y')+27);lb.setAttribute('font-size','22');lb.setAttribute('font-weight','600');lb.textContent=r.dataset.v;r.parentNode.appendChild(lb)});
+const tip=document.getElementById('tip');
+document.querySelectorAll('.dot').forEach(d=>{d.addEventListener('mouseenter',()=>{tip.textContent=d.dataset.t;tip.style.display='block';const c=d.querySelector('circle');const x=+c.getAttribute('cx');tip.style.left=(x>700?x-360:x+30)+'px';tip.style.top=(+c.getAttribute('cy')-20)+'px'});d.addEventListener('mouseleave',()=>tip.style.display='none')});
+document.querySelectorAll('.flip').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));const o=b.dataset.m==='old';document.getElementById('windOld').style.display=o?'':'none';document.getElementById('windNew').style.display=o?'none':''});
+const FT={studio:'웜그레이 금속 한 덩어리.<br>버튼도, 표시창도, 로고도 없습니다.<br>받침에 올려놓기만 하면 충전됩니다.','3view':'그릴이 위로 30° 기울어 있어<br>바람이 책상 면에 닿지 않습니다.<br>받침이 몸체보다 넓어 쉽게 넘어지지 않습니다.',detail:'소용돌이 모양의 그릴 살.<br>끝을 둥글게 다듬어 손끝에 걸리지 않습니다.',lifestyle:'한 손으로 감싸 들면 그대로 무선.<br>다른 책상으로 들고 갑니다.'};
+function ft(v){document.querySelectorAll('.ftab').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.getElementById('formImg').src=`img/concept/${v}.jpg`;document.getElementById('formTxt').innerHTML=FT[v]}
+document.querySelectorAll('.ftab').forEach(b=>b.onclick=()=>ft(b.dataset.v));ft('studio');
+const SD=[['받침에 내려놓을 때','자석이 마지막 몇 mm를 끌어당겨 제자리에 앉힙니다.','낮고 짧은 "톡". 금속음은 바닥 고무가 눌러 줍니다.',null],
+['받침에서 들어 올릴 때','자석이 놓아주는 작은 저항만 손에 남습니다.','거의 들리지 않습니다.',null],
+['켤 때','그릴 가운데를 한 번 누릅니다.','2초에 걸쳐 숨소리가 천천히 커집니다. 딸깍도, 삐 소리도 없습니다.',null],
+['가장 약한 바람','이마 위로 얇은 서늘함이 내려앉습니다.','방 안 공기 소리와 구분되지 않습니다.',25],
+['팔꿈치로 툭 쳤을 때','살짝 흔들리다 자석 자리로 돌아옵니다.','날개가 부딪히는 덜컥 소리가 없습니다.',null],
+['가장 센 바람','세져도 바람은 위쪽으로만 향합니다.','음이 높아지지 않는 넓은 "쉬—" 소리.',35]];
+function sd(n){const d=SD[n];document.getElementById('sT').textContent=d[0];document.getElementById('sTouch').textContent=d[1];document.getElementById('sSound').textContent=d[2];
+ const w=d[3]?d[3]/50*980:0;const b=document.getElementById('dbBar');b.style.transition='width .5s';b.setAttribute('width',w);const v=document.getElementById('dbV');v.setAttribute('x',d[3]?Math.max(w-140,80):80);v.textContent=d[3]?d[3]+' dB 이하':'이 순간은 따로 정한 수치가 없습니다';
+ document.querySelectorAll('.stab').forEach((x,j)=>x.classList.toggle('on',j===n))}
+document.querySelectorAll('.stab').forEach(b=>b.onclick=()=>sd(+b.dataset.i));sd(0);
+</script>
+</body>
+</html>
