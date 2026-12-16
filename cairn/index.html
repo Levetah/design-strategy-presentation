@@ -40,6 +40,9 @@ img{display:block}
 .hint{position:fixed;bottom:22px;left:24px;color:#888;font:14px Pretendard;z-index:9}
 /* interactions */
 .tab{cursor:pointer}
+.tab::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dark);margin-right:10px;vertical-align:2px}
+.flip{position:relative}
+.flip::after{content:"";position:absolute;top:40px;right:40px;width:18px;height:18px;border-radius:50%;background:var(--dark)}
 .tab.on{background:var(--lime);border-color:var(--lime)}
 .flip{cursor:pointer;transition:transform .2s}
 .flip:hover{transform:translateY(-6px)}
@@ -233,7 +236,7 @@ img{display:block}
         <div class="cb" style="font-size:26px"><span class="lbl">손</span><span id="sTouch"></span></div>
         <div class="cb" style="font-size:26px"><span class="lbl">소리</span><span id="sSound"></span></div>
       </div>
-      <svg width="100%" height="150" style="margin-top:24px">
+      <svg width="100%" viewBox="0 0 980 130" style="margin-top:24px;display:block">
         <text x="0" y="30" font-size="20">소음 목표</text>
         <rect x="0" y="50" width="980" height="28" rx="14" fill="#D8D8D8"/>
         <rect x="0" y="50" width="0" height="28" rx="14" fill="#272729" id="dbBar"/>
